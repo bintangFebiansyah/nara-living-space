@@ -108,7 +108,7 @@ const copy =
         <ul class="mt-4 flex flex-col gap-2.5">
           {services.map((service) => (
             <li>
-              <a href={servicesPath} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
+              <a href={`${servicesPath}#${service.id}`} class="inline-flex min-h-8 items-center text-sm text-nara-charcoal/80 transition-colors hover:text-nara-walnut">
                 {service.title[lang]}
               </a>
             </li>
