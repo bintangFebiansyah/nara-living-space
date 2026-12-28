@@ -1,4 +1,5 @@
 ---
+import Media from '@/components/ui/Media.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { HomepageCopy } from '@/data/homepage';
 import type { SiteLanguage } from '@/data/navigation';
@@ -23,17 +24,18 @@ const getDetailHref = (slug: string) => (lang === 'id' ? `/projects/${slug}/` : 
         <article class:list={[index === 0 && 'md:col-span-2']}>
           <a href={getDetailHref(project.slug)} class="group block">
             <div class="overflow-hidden bg-nara-sand/40">
-              <img
+              <Media
+                sizes={index === 0 ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
                 src={project.image.src}
                 alt={project.image.alt[lang]}
                 width={project.image.width}
                 height={project.image.height}
                 loading="lazy"
                 decoding="async"
-                class:list={[
+                class={[
                   'w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]',
                   index === 0 ? 'aspect-[4/3] md:aspect-[2/1]' : 'aspect-[4/3]',
-                ]}
+                ].join(' ')}
               />
             </div>
             <h3 class="mt-5 font-display text-3xl leading-tight font-normal group-hover:text-nara-walnut">

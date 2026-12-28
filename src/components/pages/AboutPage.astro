@@ -1,4 +1,5 @@
 ---
+import Media from '@/components/ui/Media.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { brand } from '@/data/brand';
@@ -27,7 +28,8 @@ const copy = aboutPageContent[lang];
 
       <div class="lg:col-span-6">
         <div class="overflow-hidden rounded-sm bg-nara-sand/40">
-          <img
+          <Media
+            sizes="100vw"
             src="/images/hero-japandi-concept.jpg"
             alt={copy.hero.imageAlt}
             width="1344"

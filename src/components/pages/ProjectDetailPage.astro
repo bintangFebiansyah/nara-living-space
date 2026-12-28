@@ -1,4 +1,5 @@
 ---
+import Media from '@/components/ui/Media.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import WhatsAppDirectCta from '@/components/ui/WhatsAppDirectCta.astro';
 import type { SiteLanguage } from '@/data/navigation';
@@ -75,7 +76,8 @@ const pageTitle =
         </div>
 
         <div class="mt-10 overflow-hidden rounded-sm bg-nara-sand/40 sm:mt-12">
-          <img
+          <Media
+            sizes="100vw"
             src={project.image.src}
             alt={project.image.alt[lang]}
             width={project.image.width}
@@ -132,7 +134,7 @@ const pageTitle =
           {project.gallery.map((item) => (
             <figure>
               <div class="overflow-hidden rounded-sm bg-nara-sand/40">
-                <img
+                <Media
                   src={item.src}
                   alt={item.alt[lang]}
                   width={item.width}
@@ -167,7 +169,7 @@ const pageTitle =
             const relHref = lang === 'id' ? `/projects/${rel.slug}/` : `/en/projects/${rel.slug}/`;
             return (
               <a href={relHref} class="group flex items-center gap-5 border border-nara-walnut/15 bg-nara-ivory/80 p-4 transition-colors hover:border-nara-walnut/40">
-                <img
+                <Media
                   src={rel.image.src}
                   alt={rel.image.alt[lang]}
                   width={rel.image.width}
