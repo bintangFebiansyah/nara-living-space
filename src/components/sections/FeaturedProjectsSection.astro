@@ -33,7 +33,7 @@ const getDetailHref = (slug: string) => (lang === 'id' ? `/projects/${slug}/` : 
                 loading="lazy"
                 decoding="async"
                 class={[
-                  'w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]',
+                  'w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035] motion-reduce:transform-none',
                   index === 0 ? 'aspect-[4/3] md:aspect-[2/1]' : 'aspect-[4/3]',
                 ].join(' ')}
               />
