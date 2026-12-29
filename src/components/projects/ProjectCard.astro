@@ -8,9 +8,10 @@ interface Props {
   lang: SiteLanguage;
   variant?: 'lead' | 'grid';
   categoryLabel: string;
+  eager?: boolean;
 }
 
-const { project, lang, variant = 'grid', categoryLabel } = Astro.props;
+const { project, lang, variant = 'grid', categoryLabel, eager = false } = Astro.props;
 const lead = variant === 'lead';
 const detailHref = lang === 'id' ? `/projects/${project.slug}/` : `/en/projects/${project.slug}/`;
 ---
@@ -23,9 +24,9 @@ const detailHref = lang === 'id' ? `/projects/${project.slug}/` : `/en/projects/
         width={project.image.width}
         height={project.image.height}
         sizes={lead ? '100vw' : '(min-width: 768px) 50vw, 100vw'}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        class={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] ${lead ? 'aspect-[4/3] md:aspect-[2/1]' : 'aspect-[4/3]'}`}
+        class={`w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035] motion-reduce:transform-none ${lead ? 'aspect-[4/3] md:aspect-[2/1]' : 'aspect-[4/3]'}`}
       />
     </div>
     <h3 class="mt-5 font-display text-3xl leading-tight font-normal group-hover:text-nara-walnut">{project.title[lang]}</h3>

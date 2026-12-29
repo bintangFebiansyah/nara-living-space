@@ -1,0 +1,73 @@
+---
+interface Props { lang: 'id' | 'en' }
+const id = Astro.props.lang === 'id';
+const btn = 'inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-nara-ivory/35 px-4 text-sm hover:bg-nara-ivory hover:text-nara-charcoal';
+---
+<dialog data-lightbox aria-label={id ? 'Foto layar penuh' : 'Full-screen photo'} class="m-0 h-dvh max-h-none w-screen max-w-none flex-col gap-3 border-0 bg-nara-charcoal p-4 text-nara-ivory open:flex">
+  <div class="flex items-center justify-between">
+    <span data-count class="text-xs" aria-live="polite"></span>
+    <button type="button" data-close class={btn}>{id ? 'Tutup' : 'Close'}</button>
+  </div>
+  <div data-stage class="flex min-h-0 flex-1 overflow-auto">
+    <img data-full alt="" class="m-auto max-h-full max-w-full cursor-zoom-in object-contain" />
+  </div>
+  <div class="flex items-center gap-3">
+    <button type="button" data-prev class={btn} aria-label={id ? 'Foto sebelumnya' : 'Previous photo'}>←</button>
+    <p data-caption class="flex-1 text-center text-xs leading-5"></p>
+    <button type="button" data-next class={btn} aria-label={id ? 'Foto berikutnya' : 'Next photo'}>→</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const q = <T extends HTMLElement>(s: string) => dialog.querySelector<T>(s)!;
+  const full = q<HTMLImageElement>('[data-full]');
+
+  // foto yang sama (mis. foto utama dan galeri pertama) cukup muncul sekali
+  const slides: { src: string; alt: string }[] = [];
+  let current = 0;
+
+  function zoom(on: boolean) {
+    full.classList.toggle('max-h-full', !on);
+    full.classList.toggle('max-w-full', !on);
+    full.classList.toggle('max-w-none', on);
+    full.classList.toggle('w-[220%]', on);
+    full.classList.toggle('md:w-[160%]', on);
+    full.classList.toggle('cursor-zoom-in', !on);
+    full.classList.toggle('cursor-zoom-out', on);
+  }
+
+  function show(i: number) {
+    current = (i + slides.length) % slides.length;
+    const slide = slides[current];
+    if (!slide) return;
+    zoom(false);
+    full.src = slide.src;
+    full.alt = slide.alt;
+    q('[data-caption]').textContent = slide.alt;
+    q('[data-count]').textContent = `${current + 1} / ${slides.length}`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((button) => {
+    const img = button.querySelector('img')!;
+    // ambil ukuran terbesar dari srcset
+    const src = img.srcset.split(',').pop()?.trim().split(' ')[0] || img.getAttribute('src')!;
+    let index = slides.findIndex((s) => s.src === src);
+    if (index < 0) index = slides.push({ src, alt: img.alt }) - 1;
+    button.addEventListener('click', () => {
+      show(index);
+      dialog.showModal();
+      document.documentElement.style.overflow = 'hidden';
+    });
+  });
+
+  full.addEventListener('click', () => zoom(!full.classList.contains('max-w-none')));
+  q('[data-close]').addEventListener('click', () => dialog.close());
+  q('[data-prev]').addEventListener('click', () => show(current - 1));
+  q('[data-next]').addEventListener('click', () => show(current + 1));
+  dialog.addEventListener('close', () => (document.documentElement.style.overflow = ''));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>

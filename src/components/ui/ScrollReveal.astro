@@ -1,0 +1,26 @@
+<style is:global>
+  .reveal { transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .reveal-hidden { opacity: 0; translate: 0 18px; }
+  @media print { .reveal-hidden { opacity: 1; translate: none; } }
+</style>
+
+<script>
+  // Hanya elemen di bawah layar yang disembunyikan, jadi tanpa JavaScript semua tetap tampil.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('reveal-hidden');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    document
+      .querySelectorAll('main [data-project-card], main section + section > div:not(:has([data-project-card]))')
+      .forEach((el) => {
+        if (el.getBoundingClientRect().top <= innerHeight) return;
+        el.classList.add('reveal-hidden', 'reveal');
+        observer.observe(el);
+      });
+  }
+</script>
