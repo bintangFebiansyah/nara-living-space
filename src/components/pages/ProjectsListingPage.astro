@@ -40,7 +40,7 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
             type="button"
             data-filter-button="all"
             aria-pressed="true"
-            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut bg-nara-walnut px-5 text-xs font-semibold text-nara-ivory transition-colors hover:bg-nara-charcoal hover:border-nara-charcoal active:scale-[0.99]"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99] aria-pressed:border-nara-walnut aria-pressed:bg-nara-walnut aria-pressed:font-semibold aria-pressed:text-nara-ivory aria-pressed:hover:border-nara-charcoal aria-pressed:hover:bg-nara-charcoal aria-pressed:hover:text-nara-ivory"
           >
             {copy.filters.all}
           </button>
@@ -48,7 +48,7 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
             type="button"
             data-filter-button="residential"
             aria-pressed="false"
-            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99]"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99] aria-pressed:border-nara-walnut aria-pressed:bg-nara-walnut aria-pressed:font-semibold aria-pressed:text-nara-ivory aria-pressed:hover:border-nara-charcoal aria-pressed:hover:bg-nara-charcoal aria-pressed:hover:text-nara-ivory"
           >
             {copy.filters.residential}
           </button>
@@ -56,7 +56,7 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
             type="button"
             data-filter-button="commercial"
             aria-pressed="false"
-            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99]"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-nara-walnut/30 bg-[#F9F6F0] px-5 text-xs font-medium text-nara-charcoal transition-colors hover:border-nara-walnut hover:text-nara-walnut active:scale-[0.99] aria-pressed:border-nara-walnut aria-pressed:bg-nara-walnut aria-pressed:font-semibold aria-pressed:text-nara-ivory aria-pressed:hover:border-nara-charcoal aria-pressed:hover:bg-nara-charcoal aria-pressed:hover:text-nara-ivory"
           >
             {copy.filters.commercial}
           </button>
@@ -87,7 +87,7 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
         {leadResidential && (
           <div class="mt-10">
             <ProjectCard
-              project={leadResidential}
+              eager project={leadResidential}
               lang={lang}
               variant="lead"
               categoryLabel={copy.labels.residential}
@@ -201,15 +201,11 @@ const [leadCommercial, ...otherCommercial] = commercialProjects;
   const projectCards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
   const emptyState = document.querySelector<HTMLElement>('[data-projects-empty]');
 
-  const activeButtonClasses = ['bg-nara-walnut', 'border-nara-walnut', 'text-nara-ivory', 'font-semibold'];
-  const inactiveButtonClasses = ['bg-[#F9F6F0]', 'border-nara-walnut/30', 'text-nara-charcoal', 'font-medium'];
 
   function applyCategoryFilter(category: 'all' | 'residential' | 'commercial') {
     filterButtons.forEach((btn) => {
       const isActive = btn.dataset.filterButton === category;
       btn.setAttribute('aria-pressed', String(isActive));
-      activeButtonClasses.forEach((cls) => btn.classList.toggle(cls, isActive));
-      inactiveButtonClasses.forEach((cls) => btn.classList.toggle(cls, !isActive));
     });
 
     let visibleCount = 0;

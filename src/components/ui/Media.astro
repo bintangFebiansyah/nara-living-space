@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { HTMLAttributes } from 'astro/types';
 
@@ -11,6 +11,8 @@ const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/
 
 const { src, alt, width, height, sizes = '(min-width: 768px) 50vw, 100vw', ...attrs } = Astro.props;
 const photo = photos[`/src/assets${src}`]?.default;
+// versi sangat kecil yang tampil buram sampai foto asli selesai dimuat
+const tiny = photo && (await getImage({ src: photo, width: 24, quality: 40 }));
 ---
 {photo ? (
   <Image
@@ -20,6 +22,7 @@ const photo = photos[`/src/assets${src}`]?.default;
     widths={[480, 800, 1100, photo.width].filter((w) => w <= photo.width)}
     sizes={sizes}
     quality={80}
+    style={`background: url(${tiny?.src}) center / cover`}
   />
 ) : (
   <img {...attrs} src={src} alt={alt} width={width} height={height} />
