@@ -14,9 +14,9 @@ const { lang } = Astro.props;
 const copy = aboutPageContent[lang];
 ---
 <BaseLayout lang={lang} title={copy.meta.title} description={copy.meta.description}>
-  <section class="bg-nara-ivory pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20">
-    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-12 lg:px-12">
-      <div class="lg:col-span-6">
+  <section class="bg-nara-ivory py-10 lg:py-14">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:px-12">
+      <div class="max-w-4xl">
         <p class="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-nara-walnut">{copy.hero.eyebrow}</p>
         <h1 class="mt-4 font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[1.03] font-normal tracking-[-0.025em] text-nara-charcoal">
           {copy.hero.title}
@@ -26,7 +26,7 @@ const copy = aboutPageContent[lang];
         </p>
       </div>
 
-      <div class="lg:col-span-6">
+      <div>
         <div class="overflow-hidden rounded-sm bg-nara-sand/40">
           <Media
             sizes="100vw"
@@ -37,7 +37,7 @@ const copy = aboutPageContent[lang];
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="aspect-[16/10] w-full object-cover"
+            class="aspect-[4/3] md:aspect-[2/1] w-full object-cover"
           />
         </div>
         <p class="mt-2.5 text-right text-[0.68rem] tracking-wide text-nara-charcoal/65">
@@ -69,7 +69,6 @@ const copy = aboutPageContent[lang];
       <div class="mt-12 grid gap-8 md:grid-cols-3 lg:gap-12">
         {copy.philosophy.pillars.map((pillar) => (
           <div class="border-t border-nara-walnut/25 pt-6">
-            <span class="font-display text-2xl text-nara-walnut">{pillar.number}</span>
             <h3 class="mt-3 font-display text-3xl leading-snug font-normal text-nara-charcoal">{pillar.title}</h3>
             <p class="mt-3 text-sm leading-7 text-nara-charcoal/80">{pillar.description}</p>
           </div>
@@ -102,20 +101,10 @@ const copy = aboutPageContent[lang];
 
       <div class="mt-12 grid gap-8 md:grid-cols-2 lg:gap-12">
         {copy.scope.cards.map((card) => (
-          <article class="border border-nara-walnut/18 bg-[#F9F6F0] p-7 sm:p-9">
-            <span class="inline-flex rounded-full border border-nara-sage/45 bg-nara-sage/12 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-nara-charcoal/80">
-              {card.tag}
-            </span>
-            <h3 class="mt-5 font-display text-3xl leading-tight font-normal text-nara-charcoal">{card.title}</h3>
+          <article class="border-t border-nara-walnut/25 pt-6">
+            <h3 class="font-display text-3xl leading-tight font-normal text-nara-charcoal">{card.title}</h3>
             <p class="mt-4 text-sm leading-7 text-nara-charcoal/80">{card.description}</p>
-            <ul class="mt-6 space-y-2 border-t border-nara-walnut/12 pt-5 text-xs font-medium text-nara-charcoal/78">
-              {card.focuses.map((focus) => (
-                <li class="flex items-center gap-2.5">
-                  <span class="size-1.5 rounded-full bg-nara-walnut" aria-hidden="true"></span>
-                  <span>{focus}</span>
-                </li>
-              ))}
-            </ul>
+            <p class="mt-4 text-sm leading-7 text-nara-walnut">{card.focuses.join(', ')}</p>
           </article>
         ))}
       </div>
